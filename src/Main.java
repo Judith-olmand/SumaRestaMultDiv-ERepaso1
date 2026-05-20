@@ -1,13 +1,36 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import java.util.InputMismatchException;
+import java.util.Scanner;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            System.out.println("Escriba un número");
+            int num = sc.nextInt();
+            System.out.println("Escriba otro número");
+            int num2 = sc.nextInt();
+
+            int suma = num + num2;
+            System.out.println("El resultado de la suma es: " + suma);
+
+            int resta = num - num2;
+            System.out.println("El resultado de la resta es: " + resta);
+
+            int multiplicacion = num * num2;
+            System.out.println("El resultado de la multiplicacion es: " + multiplicacion);
+
+
+            if(num2 == 0){
+                System.out.println("No se puede dividir por cero");
+            } else {
+                double division = (double) num / num2;
+                System.out.println("El resultado de la division es: " + division);
+            }
+        }catch (InputMismatchException e){
+            System.out.println("Ha de ser un número entero");
+        }
+
+
+    }
 }
